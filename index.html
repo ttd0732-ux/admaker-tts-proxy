@@ -5,42 +5,113 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>광고영상메이커 — 누구나 무료로</title>
+<meta name="description" content="광고 내용만 적으면 성우 같은 목소리로 읽어주는 광고 영상을 무료로 만듭니다">
+<meta property="og:title" content="광고영상메이커 — 누구나 무료로">
+<meta property="og:description" content="광고 내용만 적으면 성우 같은 목소리로 읽어주는 광고 영상을 무료로 만듭니다">
+<meta property="og:url" content="https://admaker-tts-proxy.vercel.app/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#12100e">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-  :root{--navy:#1e3a5f;--gold:#f0b429;--bg:#f4f1e8}
+  :root{
+    --bg:#12100e; --surface:#1c1917; --surface2:#262220; --ink:#faf7f2; --muted:#a8a29e;
+    --orange:#ff6b1a; --orange-soft:rgba(255,107,26,.14); --line:rgba(250,247,242,.12);
+    --ease:cubic-bezier(.22,1,.36,1); --pop:cubic-bezier(.34,1.56,.64,1);
+  }
   *{box-sizing:border-box}
-  body{margin:0;font-family:-apple-system,"Malgun Gothic","Noto Sans KR",sans-serif;background:var(--bg);color:#222}
-  header{background:var(--navy);color:#fff;padding:18px 16px;text-align:center}
-  header h1{margin:0;font-size:22px}
-  header p{margin:6px 0 0;color:#e8c97a;font-size:14px}
-  main{max-width:900px;margin:0 auto;padding:16px}
-  .card{background:#fff;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-  h2{font-size:17px;margin:0 0 10px;color:var(--navy)}
-  label{display:block;font-size:14px;font-weight:700;margin:10px 0 4px}
-  input[type=text],textarea,select{width:100%;padding:11px;border:1px solid #ccc;border-radius:10px;font-size:15px;font-family:inherit}
-  textarea{min-height:130px;line-height:1.6}
-  #subtitleEditor textarea{min-height:54px;font-size:15px;line-height:1.5}
-  .row{display:flex;gap:8px;flex-wrap:wrap}
-  .row>*{flex:1;min-width:140px}
-  button{border:0;border-radius:10px;padding:12px 14px;font-size:15px;font-weight:700;cursor:pointer}
-  .btn-navy{background:var(--navy);color:#fff}
-  .btn-gold{background:var(--gold);color:#222}
-  .btn-line{background:#fff;color:var(--navy);border:2px solid var(--navy)}
-  .btn-danger{background:#fff;color:#c0392b;border:2px solid #c0392b}
-  .tpl{margin:4px 4px 0 0}
-  .note{font-size:13px;color:#666;line-height:1.6}
-  /* 미리보기 무대 */
-  #stageWrap{display:flex;justify-content:center}
-  #stage{position:relative;overflow:hidden;background:#101828;color:#fff;border-radius:14px;width:100%;max-width:360px;aspect-ratio:9/16;display:flex;flex-direction:column;padding:22px 20px}
-  #stage.wide{max-width:640px;aspect-ratio:16/9}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+    -webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+  ::selection{background:var(--orange);color:#12100e}
+  .pastor-box-back{max-width:920px;margin:0 auto;padding:20px 20px 0}
+  .pastor-box-back a{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--surface);
+    color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:15px 22px;
+    font-size:16px;font-weight:700;text-decoration:none;transition:transform .18s var(--ease),border-color .18s,background .18s}
+  .pastor-box-back a::before{content:"\2190";color:var(--orange);font-weight:800}
+  .pastor-box-back a:hover{border-color:var(--orange);background:var(--surface2)}
+  .pastor-box-back a:active{transform:scale(.98)}
+  .pastor-box-back.bottom{padding:8px 20px 36px}
+  header{max-width:920px;margin:0 auto;padding:56px 20px 8px;position:relative;overflow:hidden}
+  .eyebrow{font-size:12px;font-weight:800;letter-spacing:.32em;color:var(--orange);margin:0 0 18px}
+  header h1{position:relative;z-index:1;margin:0;font-size:clamp(44px,10vw,84px);font-weight:800;line-height:1.04;letter-spacing:-.035em}
+  header h1 .dot{color:var(--orange)}
+  header p.sub{margin:22px 0 0;color:var(--muted);font-size:clamp(16px,2.6vw,19px);line-height:1.65;max-width:560px}
+  .hero-motif{position:absolute;right:-30px;top:34px;width:190px;height:190px;pointer-events:none;opacity:.9}
+  .hero-motif .ring{position:absolute;inset:0;border:1.5px solid rgba(255,107,26,.45);border-radius:50%;
+    animation:pulse 2.8s var(--ease) infinite}
+  .hero-motif .ring.r2{animation-delay:1.4s}
+  .hero-motif .play{position:absolute;inset:52px;background:var(--orange);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;animation:bob 4.5s ease-in-out infinite}
+  .hero-motif .play::after{content:"";border-left:26px solid #12100e;border-top:16px solid transparent;
+    border-bottom:16px solid transparent;margin-left:7px}
+  @keyframes pulse{0%{transform:scale(.55);opacity:.9}100%{transform:scale(1.25);opacity:0}}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  @media(max-width:640px){.hero-motif{width:120px;height:120px;right:-24px;top:64px;opacity:.55}
+    .hero-motif .play{inset:33px}.hero-motif .play::after{border-left-width:17px;border-top-width:11px;border-bottom-width:11px}}
+  main{max-width:920px;margin:0 auto;padding:28px 20px 20px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:28px;
+    padding:clamp(24px,4.5vw,40px);margin-bottom:20px;animation:rise .6s var(--ease) both}
+  .card:nth-of-type(2){animation-delay:.07s}.card:nth-of-type(3){animation-delay:.14s}
+  .card:nth-of-type(4){animation-delay:.21s}.card:nth-of-type(5){animation-delay:.28s}
+  @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  .card.guide{background:transparent;border-style:dashed}
+  h2{font-size:clamp(23px,4.4vw,30px);font-weight:800;letter-spacing:-.025em;margin:0 0 20px;
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .step{display:inline-flex;align-items:center;background:var(--orange);color:#12100e;
+    padding:6px 16px;border-radius:999px;font-size:15px;font-weight:800;letter-spacing:-.01em}
+  label{display:block;font-size:15px;font-weight:700;margin:26px 0 10px;color:var(--ink)}
+  input[type=text],textarea,select{width:100%;padding:16px 18px;background:var(--bg);color:var(--ink);
+    border:1px solid var(--line);border-radius:16px;font-size:16px;font-family:inherit;line-height:1.6;
+    transition:border-color .18s,box-shadow .18s}
+  input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:var(--orange);
+    box-shadow:0 0 0 4px var(--orange-soft)}
+  input::placeholder,textarea::placeholder{color:#6f6a66}
+  textarea{min-height:150px;resize:vertical}
+  #subtitleEditor textarea{min-height:58px;font-size:16px}
+  input[type=file]{width:100%;padding:14px 16px;background:var(--bg);border:1px dashed rgba(250,247,242,.28);
+    border-radius:16px;color:var(--muted);font-size:15px;font-family:inherit}
+  input[type=range]{width:100%;accent-color:var(--orange);height:36px;cursor:pointer}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .row>*{flex:1;min-width:150px}
+  button{border:0;border-radius:999px;padding:15px 20px;font-size:16px;font-weight:700;cursor:pointer;
+    font-family:inherit;letter-spacing:-.01em;min-height:54px;
+    transition:transform .15s var(--ease),background .18s,color .18s,border-color .18s}
+  button:hover{transform:translateY(-2px)}
+  button:active{transform:scale(.97)}
+  button:disabled{opacity:.35;cursor:default;transform:none}
+  .btn-gold{background:var(--orange);color:#12100e}
+  .btn-navy{background:var(--ink);color:#12100e}
+  .btn-line{background:transparent;color:var(--ink);border:1.5px solid rgba(250,247,242,.3)}
+  .btn-line:hover{border-color:var(--orange);color:var(--orange)}
+  .btn-danger{background:transparent;color:#ff8a7a;border:1.5px solid rgba(255,138,122,.55)}
+  .tpl{margin:0}
+  .note{font-size:14.5px;color:var(--muted);line-height:1.7}
+  details{margin-top:16px}
+  summary{cursor:pointer;font-weight:700;color:var(--orange);background:var(--orange-soft);
+    padding:13px 18px;border-radius:999px;font-size:15px;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  details ul{font-size:15px;line-height:1.85;color:#d6d0c9;margin:14px 0 0;padding-left:22px}
+  details[open] ul{animation:rise .4s var(--ease) both}
+  #stageWrap{display:flex;justify-content:center;padding:10px 0 4px}
+  #stage{position:relative;overflow:hidden;background:#101828;color:#fff;border-radius:26px;width:100%;
+    max-width:370px;aspect-ratio:9/16;display:flex;flex-direction:column;padding:24px 22px;
+    border:1px solid var(--line);box-shadow:0 30px 70px rgba(0,0,0,.5)}
+  #stage.wide{max-width:660px;aspect-ratio:16/9}
   #stage .bgphoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45}
   #stage .inner{position:relative;flex:1;display:flex;flex-direction:column;min-height:0}
-  #stageTitle{font-size:24px;font-weight:800;text-align:center;margin:24px 0 12px;text-shadow:0 2px 6px rgba(0,0,0,.6);white-space:pre-wrap}
-  #churchBadge{position:absolute;top:14px;right:20px;z-index:5;background:rgba(0,0,0,.35);border:1.5px solid var(--gold);color:var(--gold);border-radius:16px;padding:4px 10px;font-size:14px;font-weight:700;white-space:nowrap}
-  #stageMeta{font-size:14px;text-align:center;color:#ffe9a8;margin-bottom:10px}
-  #sentences{flex:1;overflow-y:auto;padding-right:2px}
-  #sentences p{margin:0 0 14px;font-size:20px;line-height:1.55;color:#cbd5e1;transition:all .3s;cursor:pointer;white-space:pre-wrap}
-  #sentences p:hover{outline:2px dashed #f0b429;outline-offset:4px;border-radius:8px}
-  #sentences textarea.preview-edit{min-height:54px;font-size:18px;line-height:1.5;background:#0b1526;color:#fff;border:2px solid #f0b429}
+  #stageTitle{font-size:25px;font-weight:800;text-align:center;margin:26px 0 12px;
+    text-shadow:0 2px 6px rgba(0,0,0,.6);white-space:pre-wrap;letter-spacing:-.02em}
+  #churchBadge{position:absolute;top:16px;right:18px;z-index:5;background:rgba(0,0,0,.4);
+    border:1.5px solid var(--orange);color:#ffb287;border-radius:999px;padding:5px 13px;
+    font-size:14px;font-weight:700;white-space:nowrap}
+  #stageMeta{font-size:14px;text-align:center;color:#ffd9c2;margin-bottom:10px}
+  #sentences{flex:1;overflow-y:auto;padding-right:2px;scrollbar-width:thin}
+  #sentences p{margin:0 0 14px;font-size:20px;line-height:1.55;color:#cbd5e1;
+    transition:color .3s,font-size .3s;cursor:pointer;white-space:pre-wrap}
+  #sentences p:hover{outline:2px dashed var(--orange);outline-offset:4px;border-radius:8px}
+  #sentences textarea.preview-edit{min-height:56px;font-size:18px;line-height:1.5;background:#0b1526;
+    color:#fff;border:2px solid var(--orange)}
   #sentences p.active{color:#fff;font-weight:800;font-size:23px;text-shadow:0 2px 8px rgba(0,0,0,.7)}
   #sentences.rolling p{display:block}
   #sentences.single{display:flex;flex-direction:column}
@@ -48,35 +119,40 @@
   #sentences.single p.active{display:block;font-size:30px;line-height:1.6;text-align:center;margin:auto 0}
   #sentences.fade{display:flex;flex-direction:column}
   #sentences.fade p{display:none}
-  #sentences.fade p.active{display:block;font-size:30px;line-height:1.6;text-align:center;animation:fadein .8s ease;margin:auto 0}
-  @keyframes fadein{from{opacity:0}to{opacity:1}}
-  #endCard{display:none;text-align:center;padding-top:30px}
-  #endCard .big{font-size:30px;font-weight:900;color:#ffe9a8;line-height:1.4}
-  #progress{height:8px;background:rgba(255,255,255,.25);border-radius:4px;margin-top:12px;position:relative}
-  #progressBar{height:100%;width:0;background:var(--gold);border-radius:4px}
-  #status{font-size:14px;text-align:center;margin-top:8px;min-height:20px}
-  .saved{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #eee;padding:8px 0;font-size:14px}
-  .saved button{padding:7px 10px;font-size:13px}
-  @media(max-width:600px){#stageTitle{font-size:21px}#sentences p{font-size:18px}#sentences p.active{font-size:21px}}
-.pastor-box-back{text-align:center;padding:12px 16px}
-.pastor-box-back a{display:inline-block;background:#1e3a5f;color:#f0b429;border:2px solid #c9a227;border-radius:12px;padding:12px 22px;font-size:16px;font-weight:800;text-decoration:none}
-.pastor-box-back a::before{content:"\2190 "}
-.pastor-box-back a:hover{filter:brightness(1.2)}
+  #sentences.fade p.active{display:block;font-size:30px;line-height:1.6;text-align:center;
+    animation:fadein .8s ease;margin:auto 0}
+  @keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  #endCard{display:none;text-align:center;padding-top:34px}
+  #endCard .big{font-size:32px;font-weight:900;color:#ffd9c2;line-height:1.45;letter-spacing:-.02em}
+  #progress{height:6px;background:rgba(255,255,255,.22);border-radius:99px;margin-top:14px;position:relative;overflow:hidden}
+  #progressBar{height:100%;width:0;background:var(--orange);border-radius:99px;transition:width .3s linear}
+  #status{font-size:14px;text-align:center;margin-top:9px;min-height:20px;color:#e7e5e4}
+  .saved{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);
+    padding:10px 0;font-size:15px}
+  .saved button{padding:8px 14px;font-size:14px;min-height:40px}
+  @media(max-width:600px){#stageTitle{font-size:21px}#sentences p{font-size:18px}#sentences p.active{font-size:21px}
+    .row>*{min-width:calc(50% - 5px)}}
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    html{scroll-behavior:auto}
+  }
 </style>
 </head>
 <body>
 <div class="pastor-box-back"><a href="https://pastor-app-box.vercel.app">목회 앱박스로 돌아가기 (클릭해주세요)</a></div>
 <header>
-  <h1>🎬 광고영상메이커</h1>
-  <p>광고 내용만 적으면, 성우 같은 목소리로 읽어주는 광고 영상을 만듭니다</p>
+  <div class="hero-motif" aria-hidden="true"><span class="ring"></span><span class="ring r2"></span><span class="play"></span></div>
+  <p class="eyebrow">AD VIDEO MAKER</p>
+  <h1>광고영상<br>메이커<span class="dot">.</span></h1>
+  <p class="sub">광고 내용만 적으면, 성우 같은 목소리로 읽어주는 광고 영상을 만듭니다. 네 단계면 끝납니다.</p>
 </header>
 <main>
-  <div class="card" style="background:#fff8e1;border:2px solid #f0b429">
+  <div class="card guide">
     <h2>사용법</h2>
-    <p class="note" style="font-size:15px;color:#222">① 광고 내용을 적는다 → ② 목소리를 고른다 → ③ 화면·배경음악을 고른다 → ④ 미리보기에서 영상 다운로드를 누른다. 다운로드되는 영상에는 목소리, 배경음악, 배경이 모두 합쳐져 들어갑니다.</p>
+    <p class="note" style="font-size:16px;color:#d6d0c9;margin:0">① 광고 내용을 적는다 → ② 목소리를 고른다 → ③ 화면·배경음악을 고른다 → ④ 미리보기에서 영상 다운로드를 누른다. 다운로드되는 영상에는 목소리, 배경음악, 배경이 모두 합쳐져 들어갑니다.</p>
   </div>
-  <div class="card" style="border-left:5px solid #1e3a5f">
-    <h2><span style="display:inline-block;background:#1e3a5f;color:#fff;padding:2px 12px;border-radius:12px;font-size:18px;vertical-align:middle">1단계</span> 광고 종류와 내용</h2>
+  <div class="card">
+    <h2><span class="step">1단계</span> 광고 종류와 내용</h2>
     <div class="row">
       <button class="btn-line tpl" onclick="applyTpl('worship')">주일 예배 광고 안내</button>
       <button class="btn-line tpl" onclick="applyTpl('event')">행사 안내</button>
@@ -87,9 +163,9 @@
     <input type="text" id="title" placeholder="예: 살아나는교회 주일 예배에 초대합니다">
     <label for="body">광고 내용 (문장마다 엔터를 치면 호흡이 좋아집니다)</label>
     <textarea id="body" placeholder="예: 매주 주일 오전 11시, 살아나는교회에서 예배가 있습니다.&#10;처음 오시는 분도 편하게 오세요.&#10;따뜻한 환영과 은혜로운 말씀이 기다리고 있습니다."></textarea>
-    <details style="margin-top:10px">
-      <summary style="cursor:pointer;font-weight:bold;color:#1e3a5f;background:#ffe9a8;padding:6px 10px;border-radius:6px;border:1.5px solid #f0b429">광고글 적을 때 유의사항 (펼치기)</summary>
-      <ul style="font-size:14px;line-height:1.8;color:#333;margin:8px 0 0 0;padding-left:20px">
+    <details>
+      <summary>광고글 적을 때 유의사항 (펼치기)</summary>
+      <ul>
         <li><b>엔터를 치면 목소리가 잠깐 쉽니다.</b> 항목마다 엔터를 치면 또렷하게 구분됩니다 (주일 광고 항목에 좋습니다).</li>
         <li><b>흘러가게 읽히게 하려면</b> 엔터 없이 한 문단으로 길게 적고, 쉴 곳에는 쉼표(,)를 쓰세요. 쉼표는 짧게 쉬고 이어집니다.</li>
         <li><b>마침표(.)를 찍으면 문장이 나뉩니다.</b> 번호 뒤에는 띄어쓰지 말고 붙여 적으세요 (예: 1.오늘). "1. 오늘"처럼 띄우면 "1."이 따로 떨어집니다.</li>
@@ -102,8 +178,8 @@
     <div class="row"><button class="btn-line" onclick="resetAd()">↺ 리셋 (다시 듣고 다시 받기)</button></div>
   </div>
 
-  <div class="card" style="border-left:5px solid #f0b429">
-    <h2><span style="display:inline-block;background:#f0b429;color:#1e3a5f;padding:2px 12px;border-radius:12px;font-size:18px;vertical-align:middle">2단계</span> 목소리 고르기</h2>
+  <div class="card">
+    <h2><span class="step">2단계</span> 목소리 고르기</h2>
     <p class="note">목소리는 서버에서 소리가 확인된 3개(여성 1개, 남성 2개) 중에서 고릅니다. 미리보기와 다운로드 영상에 같은 목소리가 들어갑니다. 고르기 전에 꼭 미리듣기로 확인하세요.</p>
     <label for="voice">목소리</label>
     <select id="voice">
@@ -133,9 +209,9 @@
     <label for="dict">발음 교정 (화면 글자는 그대로, 목소리가 읽는 법만 바꿉니다. 한 줄에 하나씩 “찾을말=읽을말”)</label>
     <textarea id="dict" style="min-height:60px" placeholder="CTS=씨티에스&#10;살아나는교회=살아나는 교회&#10;새벽기도회=새벽 기도회" oninput="updateDictNote()"></textarea>
     <p class="note" id="dictNote">발음교정 내용이 없습니다. 한 줄에 하나씩 “찾을말=읽을말”로 적어주세요. (예: CTS=씨티에스)</p>
-    <details style="margin-top:8px">
-      <summary style="cursor:pointer;font-weight:bold;color:#1e3a5f;background:#ffe9a8;padding:6px 10px;border-radius:6px;border:1.5px solid #f0b429">발음교정 예시와 설명 (펼치기)</summary>
-      <ul style="font-size:14px;line-height:1.8;color:#333;margin:8px 0 0 0;padding-left:20px">
+    <details>
+      <summary>발음교정 예시와 설명 (펼치기)</summary>
+      <ul>
         <li><b>무엇이 바뀌나요:</b> 화면에 보이는 글자는 그대로 두고, 목소리가 읽는 법만 바꿉니다. (예: 화면에는 "CTS", 목소리는 "씨티에스")</li>
         <li><b>적는 법:</b> 한 줄에 하나씩 "원래말=읽을말"로 적습니다. = 대신 → 나 -&gt; 도 됩니다.</li>
         <li><b>예시 (한 줄에 하나씩):</b><br>CTS=씨티에스<br>VBS=브이비에스<br>살아나는교회=살아나는 교회<br>새벽기도회=새벽 기도회<br>다니엘기도회=다니엘 기도회<br>추수감사절=추수 감사절</li>
@@ -146,8 +222,8 @@
     </details>
   </div>
 
-  <div class="card" style="border-left:5px solid #14352a">
-    <h2><span style="display:inline-block;background:#14352a;color:#fff;padding:2px 12px;border-radius:12px;font-size:18px;vertical-align:middle">3단계</span> 화면 고르기</h2>
+  <div class="card">
+    <h2><span class="step">3단계</span> 화면 고르기</h2>
     <label>화면 움직임 (네 가지 다 들어 있습니다)</label>
     <div class="row">
       <button class="btn-gold" id="modeSubBtn" onclick="setMode('subtitle')">자막식 · 읽는 문장만 밝게</button>
@@ -220,8 +296,8 @@
     <div class="row"><button class="btn-line" onclick="resetAd()">↺ 리셋 (다시 듣고 다시 받기)</button></div>
   </div>
 
-  <div class="card" style="border-left:5px solid #571B1B">
-    <h2><span style="display:inline-block;background:#571B1B;color:#fff;padding:2px 12px;border-radius:12px;font-size:18px;vertical-align:middle">4단계</span> 미리보기와 영상 다운로드</h2>
+  <div class="card">
+    <h2><span class="step">4단계</span> 미리보기와 영상 다운로드</h2>
     <label for="churchName">교회이름 (광고 오른쪽 위에 나옵니다. 3단계에서 로고를 올리면 로고로 바꿀 수 있습니다)</label>
     <input type="text" id="churchName" value="살아나는교회" oninput="renderStage()">
     <div id="stageWrap"><div id="stage">
@@ -230,7 +306,7 @@
       <div class="inner">
         <h3 id="stageTitle">제목을 적어주세요</h3>
         <div id="stageMeta"></div>
-        <div id="editHint" style="display:none;text-align:center;font-size:13px;color:#ffe9a8;background:rgba(0,0,0,.35);border:1px dashed #f0b429;border-radius:999px;padding:4px 12px;margin:0 auto 8px;align-self:center">✏️ 문장을 누르면 그 자리에서 고칠 수 있습니다</div>
+        <div id="editHint" style="display:none;text-align:center;font-size:13px;color:#ffd9c2;background:rgba(0,0,0,.4);border:1px dashed #ff6b1a;border-radius:999px;padding:5px 14px;margin:0 auto 8px;align-self:center">✏️ 문장을 누르면 그 자리에서 고칠 수 있습니다</div>
         <div id="sentences"><p>광고 내용을 적으면 여기에 문장들이 나타납니다.</p></div>
         <div id="endCard"><div class="big" id="endText"></div><p id="endSub"></p></div>
         <div id="progress"><div id="progressBar"></div></div>
@@ -244,8 +320,8 @@
       <button class="btn-navy" onclick="toggleFull()">⛶ 전체화면으로 보기</button>
     </div>
     <p class="note" style="margin:6px 0 0">💡 미리보기 문장을 누르면 그 자리에서 바로 고칠 수 있습니다. 고치는 칸에서 엔터를 치면 줄이 바뀌고, 다른 곳을 누르면 고치기가 끝납니다.</p>
-    <div style="margin-top:14px;border-top:2px solid #f0b429;padding-top:12px">
-      <h3 style="margin:0 0 6px;font-size:17px;color:#1e3a5f">✏️ 자막 글씨 고치기</h3>
+    <div style="margin-top:26px;border-top:1px solid var(--line);padding-top:22px">
+      <h3 style="margin:0 0 8px;font-size:20px;font-weight:800;letter-spacing:-.02em">자막 글씨 고치기</h3>
       <p class="note" style="margin:0 0 6px">문장을 고치면 미리보기와 다운로드 영상 자막에 바로 바뀝니다. 엔터를 치면 그 자리에서 줄이 바뀝니다. ↑↓ 버튼으로 문장 순서를 바꿀 수 있습니다. 1단계 광고 내용을 다시 고치면 자막 고치기는 처음 상태로 돌아갑니다.</p>
       <div id="subtitleEditor"></div>
     </div>
@@ -259,7 +335,7 @@
     <p class="note">문의처: 앱 문의) shs목사 · ttd0732@hanmail.net</p>
   </div>
 </main>
-<div class="pastor-box-back"><a href="https://pastor-app-box.vercel.app">목회 앱박스로 돌아가기 (클릭해주세요)</a></div>
+<div class="pastor-box-back bottom"><a href="https://pastor-app-box.vercel.app">목회 앱박스로 돌아가기 (클릭해주세요)</a></div>
 <audio id="bgmAudio" loop></audio>
 <script>
 let mode='subtitle', ratio='vertical', bgColor='#101828', bgData='', playing=false, sentences=[], curIdx=-1, toneName='기본', bgmMode='bgm1', bgmVol=0.35;
@@ -843,7 +919,7 @@ function renderSubtitleEditor(){
   const wrap=$('subtitleEditor');
   if(!wrap) return;
   if(!sentences.length){ wrap.innerHTML='<p class="note">광고 내용을 적으면 여기에 문장별 고치기 칸이 나타납니다.</p>'; return; }
-  wrap.innerHTML=sentences.map((s,i)=>'<div style="margin:12px 0 0"><div style="display:flex;align-items:center;gap:6px;margin-bottom:4px"><span style="font-size:14px;font-weight:bold;color:#1e3a5f">'+(i+1)+'번 문장</span><button type="button" onclick="moveSubtitle('+i+',-1)"'+(i===0?' disabled':'')+' style="padding:2px 10px;border-radius:8px;border:1.5px solid #1e3a5f;background:#fff;color:#1e3a5f;font-weight:bold;cursor:pointer">↑ 위로</button><button type="button" onclick="moveSubtitle('+i+',1)"'+(i===sentences.length-1?' disabled':'')+' style="padding:2px 10px;border-radius:8px;border:1.5px solid #1e3a5f;background:#fff;color:#1e3a5f;font-weight:bold;cursor:pointer">↓ 아래로</button></div><textarea data-sub="'+i+'" rows="2" oninput="onSubtitleEdit(this)">'+escapeHtml(s)+'</textarea></div>').join('');
+  wrap.innerHTML=sentences.map((s,i)=>'<div style="margin:12px 0 0"><div style="display:flex;align-items:center;gap:6px;margin-bottom:4px"><span style="font-size:14px;font-weight:800;color:#ff6b1a">'+(i+1)+'번 문장</span><button type="button" onclick="moveSubtitle('+i+',-1)"'+(i===0?' disabled':'')+' style="padding:4px 14px;min-height:38px;border-radius:999px;border:1.5px solid rgba(250,247,242,.3);background:transparent;color:#faf7f2;font-weight:700;cursor:pointer">↑ 위로</button><button type="button" onclick="moveSubtitle('+i+',1)"'+(i===sentences.length-1?' disabled':'')+' style="padding:4px 14px;min-height:38px;border-radius:999px;border:1.5px solid rgba(250,247,242,.3);background:transparent;color:#faf7f2;font-weight:700;cursor:pointer">↓ 아래로</button></div><textarea data-sub="'+i+'" rows="2" oninput="onSubtitleEdit(this)">'+escapeHtml(s)+'</textarea></div>').join('');
 }
 /* 문장 순서 바꾸기: 위·아래 버튼으로 자리를 바꾼다 */
 function moveSubtitle(i,dir){
@@ -1086,7 +1162,7 @@ function buildPresetBgRow(){
   PRESET_BGS.forEach((u,i)=>{
     const im=document.createElement('img');
     im.src=u; im.alt='배경 사진 '+(i+1); im.dataset.url=u;
-    im.style.cssText='width:64px;height:64px;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid #e3ddc9';
+    im.style.cssText='width:72px;height:72px;object-fit:cover;border-radius:16px;cursor:pointer;border:2px solid rgba(250,247,242,.18)';
     im.onclick=()=>setPresetBg(u);
     row.appendChild(im);
   });
@@ -1096,14 +1172,14 @@ function buildSeasonBgRow(){
   row.innerHTML='';
   SEASON_BGS.forEach((s,i)=>{
     const wrap=document.createElement('div');
-    wrap.style.cssText='width:64px;text-align:center;cursor:pointer;flex:none';
+    wrap.style.cssText='width:72px;text-align:center;cursor:pointer;flex:none';
     const im=document.createElement('img');
     im.src=s.u; im.alt='절기배경 '+(i+1)+' - '+s.n; im.title=s.n; im.dataset.url=s.u;
-    im.style.cssText='width:64px;height:64px;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid #e3ddc9;display:block';
+    im.style.cssText='width:72px;height:72px;object-fit:cover;border-radius:16px;cursor:pointer;border:2px solid rgba(250,247,242,.18);display:block';
     im.onclick=()=>setPresetBg(s.u);
     const lb=document.createElement('div');
     lb.textContent=s.n.split(' - ')[0]; /* 절기 이름만 보인다 (예: 성탄, 사순절, 부활절). 전체 이름은 title에 있다 */
-    lb.style.cssText='font-size:11px;font-weight:700;color:#1e3a5f;margin-top:2px;line-height:1.2;word-break:keep-all';
+    lb.style.cssText='font-size:11.5px;font-weight:700;color:#a8a29e;margin-top:5px;line-height:1.25;word-break:keep-all';
     lb.onclick=()=>setPresetBg(s.u);
     wrap.appendChild(im); wrap.appendChild(lb);
     row.appendChild(wrap);
@@ -1221,16 +1297,16 @@ buildSeasonBgRow();
 renderStage();
 updateDictNote();
 </script>
-<div id="pastor-app-lock" style="position:fixed;inset:0;z-index:999999;background:#16283f;display:flex;align-items:center;justify-content:center;padding:16px;font-family:'Malgun Gothic',sans-serif">
-  <form id="pastor-app-lock-form" style="background:#fff;border-radius:18px;padding:24px 16px;max-width:420px;width:100%;text-align:center;color:#1e3a5f">
+<div id="pastor-app-lock" style="position:fixed;inset:0;z-index:999999;background:#12100e;display:flex;align-items:center;justify-content:center;padding:16px;font-family:'Pretendard Variable',Pretendard,-apple-system,'Malgun Gothic',sans-serif">
+  <form id="pastor-app-lock-form" style="background:#1c1917;border:1px solid rgba(250,247,242,.12);border-radius:28px;padding:40px 28px;max-width:420px;width:100%;text-align:center;color:#faf7f2">
     <div style="font-size:40px">🔒</div>
-    <h2 style="font-size:22px;margin:10px 0 6px">광고영상메이커</h2>
-    <p style="font-size:14px;color:#4a5a70;line-height:1.6">이 앱은 비번이 필요합니다.<br>운영자 키 또는 이 앱의 비번을 입력하세요.</p>
-    <p style="font-size:clamp(13px,4vw,15px);color:#c0392b;font-weight:900;margin-top:14px;background:#fff3cd;border:2px solid #f0b429;border-radius:12px;padding:12px 6px;white-space:nowrap;text-align:center">앱비번문의는 shs운영자에게 문의하세요</p>
-    <input id="pastor-app-lock-input" type="password" inputmode="numeric" autocomplete="off" placeholder="비번 입력" style="width:100%;padding:14px;border:2px solid #d9d2bf;border-radius:12px;font-size:18px;text-align:center;margin:16px 0 10px;box-sizing:border-box">
-    <button type="submit" style="width:100%;padding:14px;background:#1e3a5f;color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer">앱 열기</button>
+    <h2 style="font-size:30px;font-weight:800;letter-spacing:-.03em;margin:14px 0 8px;display:block">광고영상메이커<span style="color:#ff6b1a">.</span></h2>
+    <p style="font-size:15px;color:#a8a29e;line-height:1.7">이 앱은 비번이 필요합니다.<br>운영자 키 또는 이 앱의 비번을 입력하세요.</p>
+    <p style="font-size:clamp(13px,4vw,15px);color:#ffb287;font-weight:800;margin-top:16px;background:rgba(255,107,26,.14);border:1.5px solid #ff6b1a;border-radius:999px;padding:13px 6px;white-space:nowrap;text-align:center">앱비번문의는 shs운영자에게 문의하세요</p>
+    <input id="pastor-app-lock-input" type="password" inputmode="numeric" autocomplete="off" placeholder="비번 입력" style="width:100%;padding:16px;border:1.5px solid rgba(250,247,242,.25);background:#12100e;color:#faf7f2;border-radius:999px;font-size:18px;text-align:center;margin:18px 0 12px;box-sizing:border-box">
+    <button type="submit" style="width:100%;padding:16px;background:#ff6b1a;color:#12100e;border:none;border-radius:999px;font-size:17px;font-weight:800;cursor:pointer">앱 열기</button>
     <p id="pastor-app-lock-error" style="display:none;color:#c0392b;font-size:14px;margin-top:12px">비번이 맞지 않습니다. 다시 입력해 주세요.</p>
-    <p style="font-size:12px;color:#7a8798;margin-top:14px">한 번 맞히면 이 기기에서는 다음부터 묻지 않습니다.</p>
+    <p style="font-size:13px;color:#a8a29e;margin-top:16px">한 번 맞히면 이 기기에서는 다음부터 묻지 않습니다.</p>
   </form>
 </div>
 <script>
